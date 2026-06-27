@@ -11,12 +11,26 @@ let secondCard = null;
 async function GetData() {
   const res1 = await fetch("https://hp-api.onrender.com/api/characters");
   const data1 = await res1.json();
-   
-  const res2 = await fetch("https://dog.ceo/api/breeds/image/random");
+  const hpData =[];
+  
+  for (let i = 0; i < 7; i++) {
+    hpData.push(data1[i].image);
+  }
+
+  const res2 = await fetch("https://dog.ceo/api/breeds/image/random/7");
   const data2 = await res2.json();
 
+  const res3 = await fetch("https://api.thecatapi.com/v1/images/search?limit=7")
+  let data3 = await res3.json();
+  data3 = data3.slice(0, 7);
+  const catData = []
+  for (let i = 0; i < 7; i++) {
+    catData.push(data3[i].url);
+  }
+
   console.log(data2.message)
-  console.log(data1[0].image)
+  console.log(catData)
+  console.log(hpData);
 }
 
 GetData();
