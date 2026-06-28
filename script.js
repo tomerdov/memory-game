@@ -97,7 +97,7 @@ rndBtn.addEventListener("click",function(){
   let randomImg = Math.floor(Math.random() *3)+ 1;
 
   if(randomImg === 1){
-    hpimages();
+    hpImages();
   }
   else if(randomImg===2){
     dogImages();
