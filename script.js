@@ -20,7 +20,7 @@ let dogData= [];
 let catData = [];
 
 async function GetData() {
-   hpData = [];
+  hpData = [];
   dogData = [];
   catData = [];
 
@@ -51,10 +51,9 @@ async function GetData() {
   await GetData();
 })();
 
-
-hpBtn.addEventListener("click",function(){
+function hpImages(){
    backImgs.forEach((img) => {
-    img.src = hpData[0];
+   img.src = hpData[0];
   });
   const images = hpData.slice(1, 7);
 
@@ -62,24 +61,23 @@ hpBtn.addEventListener("click",function(){
     const imgIndex = Math.floor(i / 2);
     img.src =images[imgIndex];
   });
+};
 
-});
-
-dogBtn.addEventListener("click",function(){
+function dogImages(){
    backImgs.forEach((img) => {
-    img.src = dogData[0];
+   img.src = dogData[0];
   });
   const images = dogData.slice(1, 7);
-
-   frontImgs.forEach((card, i) => {
+  
+  frontImgs.forEach((img, i) => {
     const imgIndex = Math.floor(i / 2);
-    card.src = images[imgIndex];
+    img.src = images[imgIndex];
   });
-});
+};
 
-catBtn.addEventListener("click",function(){
+function catImages(){
    backImgs.forEach((img) => {
-    img.src = catData[0];
+   img.src = catData[0];
   });
   const images = catData.slice(1,7);
 
@@ -87,26 +85,26 @@ catBtn.addEventListener("click",function(){
     const imgIndex = Math.floor(i / 2);
     img.src = images[imgIndex];
   });
-});
+};
+
+hpBtn.addEventListener("click",hpImages);
+dogBtn.addEventListener("click",dogImages);
+catBtn.addEventListener("click",catImages);
+
+
 
 rndBtn.addEventListener("click",function(){
-
   let randomImg = Math.floor(Math.random() *3)+ 1;
+
   if(randomImg === 1){
-   backImgs.forEach((img) => {
-    img.src = hpData[0];
-   });
+    hpimages();
   }
-  else if (randomImg === 2){
-   backImgs.forEach((img) => {
-    img.src = catData[0];
-   });
+  else if(randomImg===2){
+    dogImages();
   }
-  else 
-   backImgs.forEach((img) => {
-    img.src = dogData[0];
-   });
-})
+  else
+    catImages();
+});
 
 
 document.addEventListener("DOMContentLoaded", () => {
